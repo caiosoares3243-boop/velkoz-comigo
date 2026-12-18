@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vel'Koz ADC: ela joga no bot, aceita</title>
+<style>
+:root{--bg:#120a1f;--card:#1e1233;--txt:#f1eaff;--mut:#b4a3d4;--olho:#c86bff;--alho:#f4e9c8;--bom:#5ee39a;--ruim:#ff6b7a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html{background:#120a1f}
+body{background:transparent;color:var(--txt);font:17px/1.6 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:0 20px 60px}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:14px}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--alho)}
+h1{font-size:clamp(2.2rem,8vw,4.5rem);line-height:1;text-align:center;color:var(--alho);margin-top:20px}
+h2{color:var(--olho);margin:56px 0 16px;font-size:1.8rem}
+h3{margin-bottom:4px}
+.sub{text-align:center;color:var(--mut);margin-top:10px}
+.aviso{background:var(--olho);color:#120a1f;font-weight:800;text-align:center;padding:16px;border-radius:14px;font-size:1.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px;border-top:4px solid var(--olho)}
+.bom{border-color:var(--bom)}.ruim{border-color:var(--ruim)}
+ol,ul{padding-left:22px}
+li{margin-bottom:8px}
+form{display:grid;gap:10px}
+input,textarea{font:inherit;color:var(--txt);background:var(--card);border:1px solid #4b3274;border-radius:10px;padding:10px 12px;width:100%}
+button{font:inherit;font-weight:700;background:var(--alho);color:#241436;border:0;border-radius:10px;padding:12px;cursor:pointer}
+#lista{margin-top:20px;display:grid;gap:10px}
+#lista small{color:var(--mut);display:block}
+#lista p{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;margin-top:60px}
+video{display:block;width:100%;aspect-ratio:2022/1080;object-fit:cover;mix-blend-mode:screen;filter:contrast(1.3);pointer-events:none}
+#fundo{position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;z-index:-1;mix-blend-mode:normal;}
+#camada{position:fixed;inset:0;z-index:-1;background:#000;opacity:.89;pointer-events:none}
+</style>
+</head>
+<body>
+<video id="fundo" src="fundo.mp4" poster="vazio.png" autoplay loop muted playsinline aria-hidden="true"></video>
+<div id="camada"></div>
+<nav>
+  <a href="#jogar">Como jogar</a><a href="#sups">Suportes</a><a href="#regras">Avisos</a><a href="#comentarios">Comentários</a>
+</nav>
+<main>
+  <h1>Como jogar comigo</h1>
+  <p class="sub">Sou o Vel'Koz (literalmente)</p>
+  
+  <video src="novo.mp4" aria-label="Vel'Koz de alho" autoplay loop muted playsinline></video>
+  <p class="aviso">JOGUE SEMPRE PRO BOT. SEMPRE.</p>
+
+  <h2>O potencial do Vel'Koz ADC</h2>
+  <p>Alcance enorme, dano em área e a passiva causando dano verdadeiro. Ele cutuca de longe, limpa a wave e derrete até quem achou que armadura resolvia. Com um suporte que segura o inimigo no lugar, o combo entra inteiro e acabou.</p>
+
+  <h2 id="jogar">Como jogar comigo no bot</h2>
+  <ul>
+    <li>Vamos trabalhar somente com <b>poke</b>.</li>
+    <li><b>Nunca</b> ir pra cima pra "all in" antes do nível 6.</li>
+    <li><b>Nível 6:</b> só ir pra cima que matamos.</li>
+    <li>Me ajude a farmar embaixo da torre.</li>
+    <li><b>Jungle:</b> só gankar o bot que eu carrego.</li>
+  </ul>
+
+  <h2 id="sups">Suportes bons (pode pegar)</h2>
+  
+  <div class="grid">
+    <div class="card bom"><h3>Nautilus</h3><p>Puxa com o Q e ainda trava com o ataque e o R. Puxou, você solta E, W e Q.</p></div>
+    <div class="card bom"><h3>Leona</h3><p>Entra com o E, stuna com o Q. O alvo fica parado esperando seu combo.</p></div>
+    <div class="card bom"><h3>Lux</h3><p>Prende com o Q e dá escudo. Prendeu, descarrega tudo. Dois lasers na lane.</p></div>
+  </div>
+
+  <h3 style="text-align:center;margin-top:32px">Como eu (Vel'Koz) fico quando você pega um suporte agressivo</h3>
+  <video src="coracao.mp4" aria-label="Vel'Koz formando um coração" autoplay loop muted playsinline></video>
+
+  <h2>Suportes HORRÍVEIS</h2>
+  <div class="card ruim"><h3>TODO O RESTO.</h3><p>Não é uma lista. É todo o resto mesmo.</p></div>
+  <h3 style="text-align:center;margin-top:32px">Eu (Vel'Koz) se o suporte pegar peelzinho lixo</h3>
+  <video src="chorando.mp4" aria-label="Vel'Koz chorando" autoplay loop muted playsinline></video>
+
+  <h2 id="regras">Avisos ao suporte</h2>
+  <div class="card ruim">
+    <ul>
+      <li>Tá jogando na má vontade = <b>Vou jogar na má vontade também.</b></li>
+      <li>Estamos sendo campados e nosso jungler não tá vindo bot 1x = <b>Vou jogar na má vontade.</b></li>
+      <li>Jogou bem = <b>É sua obrigação.</b></li>
+    </ul>
+  </div>
+  
+  
+
+  <h2 id="comentarios">Comentários</h2>
+  <form id="form">
+    <input id="nick" maxlength="30" placeholder="Seu nick (ou deixe vazio pra ser anônimo)">
+    <input id="champ" maxlength="30" placeholder="Jogou de quê? (opcional)">
+    <textarea id="msg" rows="3" maxlength="500" placeholder="Gostou de jogar comigo? Deixe sua opinião" required></textarea>
+    <button>Comentar</button>
+  </form>
+  <p class="sub" id="aviso" role="status"></p>
+  <div id="lista"></div>
+
+  <footer><h2>GG. Até a próxima (no bot).</h2></footer>
+</main>
+<script>
+
+const $ = id => document.getElementById(id);
+let itens = [];
+const API = 'https://ytohhzuemvpzbexknsrs.supabase.co/rest/v1/comentarios';
+const CHAVE = 'sb_publishable_tsUYYoA9jDf3O-76B0PcgA_xvJAQfz2';
+
+function mostrar() {
+  $('lista').replaceChildren(...itens.map(c => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    const b = document.createElement('b'), s = document.createElement('small'), p = document.createElement('p');
+    b.textContent = c.nick || 'Anônimo';
+    s.textContent = (c.champ ? 'jogando de ' + c.champ + ' · ' : '') + new Date(c.criado_em).toLocaleDateString('pt-BR');
+    p.textContent = c.msg;
+    d.append(b, s, p);
+    return d;
+  }));
+}
+async function carregar() {
+  try {
+    const r = await fetch(API + '?select=nick,champ,msg,criado_em&order=id.desc&limit=200', {headers: {apikey: CHAVE}});
+    if (!r.ok) throw 0;
+    itens = await r.json();
+    mostrar();
+  } catch { $('aviso').textContent = 'Não deu pra carregar os comentários agora.'; }
+}
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const msg = $('msg').value.trim();
+  if (!msg) return;
+  const botao = e.target.querySelector('button');
+  botao.disabled = true;
+  $('aviso').textContent = '';
+  try {
+    const r = await fetch(API, {method: 'POST', headers: {apikey: CHAVE, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+      body: JSON.stringify({nick: $('nick').value.trim(), champ: $('champ').value.trim(), msg})});
+    if (!r.ok) throw 0;
+    $('msg').value = '';
+    await carregar();
+  } catch { $('aviso').textContent = 'Não deu pra enviar. Tira os xingamentos pesados e tenta de novo.'; }
+  botao.disabled = false;
+};
+carregar();
+</script>
+<audio id="musica" src="toc.mp4" loop preload="auto"></audio>
+<script>
+const musica = document.getElementById('musica');
+musica.volume = 0.4;
+const tocar = () => musica.play().then(() => removeEventListener('click', tocar)).catch(() => {});
+addEventListener('click', tocar);
+tocar();
+</script>
+</body>
+</html>
