@@ -53,7 +53,12 @@ async function carregar() {
     p.textContent = c.msg;
     x.textContent = 'Apagar';
     x.onclick = async () => {
-      if (!confirm('Apagar esse comentário? Não dá pra desfazer.')) return;
+      if (!x.dataset.certeza) {
+        x.dataset.certeza = '1';
+        x.textContent = 'Clique de novo pra apagar';
+        setTimeout(() => { delete x.dataset.certeza; x.textContent = 'Apagar'; }, 4000);
+        return;
+      }
       try {
         const apagados = await api('/rest/v1/comentarios?id=eq.' + c.id, {method: 'DELETE', headers: {Prefer: 'return=representation'}});
         if (!apagados.length) throw new Error();
