@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin dos comentários</title>
+<style>
+*{box-sizing:border-box}
+body{background:#120a1f;color:#f1eaff;font:17px/1.5 system-ui,sans-serif;max-width:640px;margin:auto;padding:20px}
+a{color:#b4a3d4}
+input,button{font:inherit;border-radius:10px;padding:10px 12px;border:1px solid #4b3274}
+input{width:100%;margin-bottom:10px;background:#1e1233;color:#f1eaff}
+button{background:#f4e9c8;color:#241436;font-weight:700;cursor:pointer}
+.card{background:#1e1233;border-radius:14px;padding:14px;margin-top:10px}
+.card p{white-space:pre-wrap;overflow-wrap:anywhere}
+small{display:block;color:#b4a3d4}
+</style>
+</head>
+<body>
+<h1>Admin dos comentários</h1>
+<p><a href="./">Voltar pro site</a></p>
+<form id="login">
+  <input id="email" type="email" placeholder="E-mail" autocomplete="username" required>
+  <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+  <button>Entrar</button>
+</form>
+<p id="aviso" role="status"></p>
+<div id="lista"></div>
+<script>
+const BASE = 'https://ytohhzuemvpzbexknsrs.supabase.co';
+const CHAVE = 'sb_publishable_tsUYYoA9jDf3O-76B0PcgA_xvJAQfz2';
+const $ = id => document.getElementById(id);
+let token = '';
+
+async function api(caminho, opcoes = {}) {
+  const headers = {apikey: CHAVE, 'Content-Type': 'application/json', ...opcoes.headers};
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const r = await fetch(BASE + caminho, {...opcoes, headers});
+  if (!r.ok) throw new Error(r.status);
+  return r.status === 204 ? null : r.json();
+}
+
+async function carregar() {
+  const itens = await api('/rest/v1/comentarios?select=id,nick,champ,msg,criado_em&order=id.desc&limit=200');
+  $('aviso').textContent = itens.length ? '' : 'Nenhum comentário ainda.';
+  $('lista').replaceChildren(...itens.map(c => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    const b = document.createElement('b'), s = document.createElement('small'), p = document.createElement('p'), x = document.createElement('button');
+    b.textContent = c.nick || 'Anônimo';
+    s.textContent = (c.champ ? 'jogando de ' + c.champ + ' · ' : '') + new Date(c.criado_em).toLocaleString('pt-BR');
+    p.textContent = c.msg;
+    x.textContent = 'Apagar';
+    x.onclick = async () => {
+      if (!confirm('Apagar esse comentário? Não dá pra desfazer.')) return;
+      try {
+        const apagados = await api('/rest/v1/comentarios?id=eq.' + c.id, {method: 'DELETE', headers: {Prefer: 'return=representation'}});
+        if (!apagados.length) throw new Error();
+        await carregar();
+      } catch { $('aviso').textContent = 'Não deu pra apagar. Recarregue a página e entre de novo.'; }
+    };
+    d.append(b, s, p, x);
+    return d;
+  }));
+}
+
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  $('aviso').textContent = 'Entrando...';
+  try {
+    const sessao = await api('/auth/v1/token?grant_type=password', {method: 'POST', body: JSON.stringify({email: $('email').value, password: $('senha').value})});
+    token = sessao.access_token;
+    if (!(await api('/rest/v1/admins?select=user_id')).length) {
+      token = '';
+      $('aviso').textContent = 'Essa conta não é admin.';
+      return;
+    }
+    $('senha').value = '';
+    $('login').hidden = true;
+    await carregar();
+  } catch { $('aviso').textContent = 'E-mail ou senha errados.'; }
+};
+</script>
+</body>
+</html>
